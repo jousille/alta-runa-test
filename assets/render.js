@@ -138,10 +138,12 @@
         : `<div class="art tone-${esc(p.tone || "plum")}"><span class="art__sym">${esc(p.rune)}</span></div>`;
       const thumbs = imgs.length > 1
         ? `<div class="pthumbs">${imgs.map((src, i) => `<button class="pthumb${i === 0 ? " active" : ""}" data-src="${esc(img(src))}" aria-label="Фото ${i + 1}"><img src="${esc(img(src))}" alt="${esc(p.title)} – фото ${i + 1}" loading="lazy"></button>`).join("")}</div>` : "";
-      const details = (p.details || []).map((d, i) =>
-        `<details class="pdetail"${i === 0 ? " open" : ""}><summary>${esc(d.title)}</summary><p>${esc(d.text)}</p></details>`).join("");
+      const editorial = p.id === "isa-aquamarine";
+      const story = editorial ? (p.details || []).filter(d => /^О руне|^Об аквамарине/.test(d.title)) : [];
+      const details = (p.details || []).filter(d => !story.includes(d)).map((d, i) =>
+        `<details class="pdetail"${i === 0 && !editorial ? " open" : ""}><summary>${esc(d.title)}</summary><p>${esc(d.text)}</p></details>`).join("");
       return `
-      <div class="wrap product">
+      <div class="wrap product${editorial ? " product--editorial" : ""}">
         <a href="${u("shop.html")}" class="back">← Каталог</a>
         <div class="product__grid">
           <div class="pgallery">
@@ -149,21 +151,25 @@
             ${thumbs}
           </div>
           <div class="pinfo">
-            <div class="card__meta">${esc(PRODUCT_CATS[p.category] || "")}${p.stone ? " · " + esc(p.stone) : ""}</div>
-            <h1>${esc(p.title)}</h1>
+            <div class="card__meta">${esc(editorial ? "Иса" : PRODUCT_CATS[p.category] || "")}${p.stone ? " · " + esc(p.stone) : ""}</div>
+            <h1>${esc(editorial ? "Браслет «Иса»" : p.title)}</h1>
+            ${editorial ? '<p class="product-meaning">Ясность и спокойствие</p>' : ""}
             <div class="pprice">${fmtPrice(p.price)} <small>₽</small></div>
             <p class="plead">${esc(p.description)}</p>
             <div class="pbuy">
-              <a href="${esc(buyUrl(p))}" target="_blank" rel="noopener" class="btn btn--accent">Купить на Авито</a>
+              ${editorial && !p.link ? '<a href="mailto:altaruna@yandex.ru?subject=Браслет%20Иса" class="btn btn--accent">Уточнить наличие</a>' : `<a href="${esc(buyUrl(p))}" target="_blank" rel="noopener" class="btn btn--accent">Купить на Авито</a>`}
             </div>
-            <div class="pfacts">
+            ${editorial ? `<div class="product-rune-note"><span class="rune">${esc(p.rune)}</span><div><b>Иса</b><small>Руна паузы и концентрации</small></div></div>` : `<div class="pfacts">
               <div><span class="rune">${esc(p.rune)}</span><small>Руна</small></div>
               <div><span>◇</span><small>${esc(p.stone || "")}</small></div>
               <div><span>✦</span><small>Ручная работа</small></div>
             </div>
+            `}
             <div class="pdetails">${details}</div>
           </div>
         </div>
+        ${editorial ? `<section class="product-story" aria-label="Смысл украшения">${story.map((d,i)=>`<article class="product-story__panel"><span class="${i===0?"rune":"product-story__gem"}" aria-hidden="true">${i===0?esc(p.rune):"◇"}</span><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p></article>`).join("")}</section>
+        <section class="product-packaging"><img src="${esc(img("images/hero-brand.jpg"))}" alt="Фирменная упаковка ALTA RUNA и украшение" loading="lazy"><div><span class="card__meta">ALTA RUNA</span><h2>Внимание к деталям</h2><p>Фирменная упаковка ALTA RUNA.</p></div></section>` : ""}
       </div>`;
     }
 
