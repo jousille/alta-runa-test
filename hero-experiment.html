@@ -30,6 +30,14 @@
 .hero-editorial-mark:before{content:"";width:48px;height:1px;background:#a58da9}
 .hero-editorial-mark .rune{font-size:25px}
 @media(max-width:760px){.hero--experiment .hero__in{min-height:740px;align-items:flex-end;padding:32px 0}.hero--experiment .hero__in>div:first-child{width:100%;padding:0}.hero--experiment h1{font-size:clamp(40px,10vw,64px)}.hero-jewel img{object-position:center top}.hero--experiment:after{background:linear-gradient(0deg,#f9f2f6 0%,rgba(249,242,246,.94) 29%,rgba(249,242,246,.65) 49%,transparent 76%)}.hero-editorial-mark{margin-top:22px}}
+.rune-discovery{position:relative;overflow:hidden;background:radial-gradient(ellipse at 24% 48%,#503765 0%,#2b1d3c 65%);color:var(--bone);padding:clamp(42px,6vw,84px) 0}
+.rune-discovery__in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,90px)}
+.rune-discovery .ring{width:min(440px,94%)}
+.rune-discovery h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.8vw,68px);line-height:1.12;margin:0 0 24px}
+.rune-discovery h2 em{color:var(--accent-2)}
+.rune-discovery p{max-width:420px;color:var(--bone);opacity:.85;line-height:1.7}
+.rune-discovery .hero__cta{margin-top:28px}
+@media(max-width:760px){.rune-discovery__in{grid-template-columns:1fr;gap:24px}.rune-discovery .ring{width:min(330px,90%)}}
 </style>
 </head>
 <body data-page="home">
@@ -87,7 +95,24 @@
   </div>
 </section>
 
-<section class="section on-dark-section" id="about">
+<section class="rune-discovery on-dark-section" id="rune-discovery">
+  <div class="wrap rune-discovery__in">
+    <div class="ring" aria-hidden="true">
+      <div class="ring__track" id="ring-track"></div>
+      <div class="ring__circle"></div>
+      <div class="ring__circle ring__circle--2"></div>
+      <div class="ring__stone"><span class="rune">ᚨ</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">Старший Футарк</span>
+      <h2>Найди свой <em>символ</em></h2>
+      <p>24 руны – 24 символа со своей историей и значением. Познакомьтесь с ними и выберите тот, который созвучен вам сейчас.</p>
+      <div class="hero__cta"><a href="guide.html" class="btn btn--accent">Познакомиться с рунами</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
   <div class="wrap">
     <div class="about-grid reveal">
       <div>
