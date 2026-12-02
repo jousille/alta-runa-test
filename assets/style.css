@@ -460,7 +460,7 @@ a{color:inherit;text-decoration:none}
 
 /* Editorial product detail pilot */
 .product--editorial .pmain{aspect-ratio:1/1}
-.product--editorial .pmain img{object-fit:contain}
+.product--editorial .pmain img{object-fit:cover;object-position:center}
 .product--editorial .pgallery{position:static}
 .product--editorial .card__meta{color:var(--accent)}
 .product-meaning{color:var(--accent);font-size:17px;margin:-5px 0 20px}
