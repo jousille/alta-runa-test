@@ -477,3 +477,6 @@ a{color:inherit;text-decoration:none}
 .product-packaging img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .product-packaging>div{padding:24px 32px 24px 0}
 @media(max-width:760px){.product-story,.product-packaging{grid-template-columns:1fr;gap:16px}.product-story{margin-top:36px}.product-packaging>div{padding:8px 24px 28px}}
+
+.product__grid--no-gallery{grid-template-columns:minmax(0,680px)}
+.product-story__panel:only-child{grid-column:1/-1}
